@@ -1,4 +1,4 @@
-/* FlixWave watch page */
+/* BreeFlix watch page */
 (function () {
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
@@ -33,11 +33,11 @@
     }
     movie = movie || { title: "Title #" + id, year: "", overview: "", rating: "" };
 
-    document.title = movie.title + " — FlixWave";
+    document.title = movie.title + " — BreeFlix";
     titleEl.textContent = movie.title + (movie.year ? " (" + movie.year + ")" : "");
     subEl.textContent = movie.overview
       ? movie.overview.slice(0, 220) + (movie.overview.length > 220 ? "…" : "")
-      : "Streaming free in HD on FlixWave.";
+      : "Streaming free in HD on BreeFlix.";
 
     // Build server list; use imdb id when available (most embeds want imdb)
     const playId = imdb || id;

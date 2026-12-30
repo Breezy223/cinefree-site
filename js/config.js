@@ -1,6 +1,6 @@
 /* Site config — edit these values. */
 window.CINEFREE = {
-  siteName: "FlixWave",
+  siteName: "BreeFlix",
   tmdbApiKey: "c754270b4ad1ab752f7db6d7fd7933ad",        // optional: get a free key at themoviedb.org -> settings -> API
   // Player sources (in order). %s is replaced by the imdb/tmdb id.
   // Add or remove servers freely; "serverBar" in watch.js shows them to users.

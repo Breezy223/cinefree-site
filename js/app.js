@@ -1,4 +1,4 @@
-/* FlixWave main page logic — movies, TV shows, latest releases, with animations */
+/* BreeFlix main page logic — movies, TV shows, latest releases, with animations */
 (function () {
   const state = { genre: "", type: "movie", page: 1, query: "" };
   const grid = document.getElementById("grid");
