@@ -112,5 +112,84 @@
 
   moreBtn.addEventListener("click", () => load(false));
 
+  // ---------- Cinematic featured banner ----------
+  const heroBg = document.getElementById("heroBg");
+  const heroTitle = document.getElementById("heroTitle");
+  const heroYear = document.getElementById("heroYear");
+  const heroGenre = document.getElementById("heroGenre");
+  const heroDesc = document.getElementById("heroDesc");
+  const heroWatch = document.getElementById("heroWatch");
+  const heroInfo = document.getElementById("heroInfo");
+  const heroDots = document.getElementById("heroDots");
+  let featured = [];
+  let featuredIdx = 0;
+  let heroTimer = null;
+
+  async function loadFeatured() {
+    const key = window.CINEFREE && window.CINEFREE.tmdbApiKey;
+    if (!key) return;
+    try {
+      // Pick popular movies with backdrop + description for a cinematic banner
+      const r = await fetch("https://api.themoviedb.org/3/movie/popular?api_key=" + key + "&page=1");
+      const j = await r.json();
+      featured = (j.results || [])
+        .filter(m => m.backdrop_path && m.overview)
+        .slice(0, 5)
+        .map(m => ({
+          id: m.id,
+          title: m.title,
+          year: (m.release_date || "").slice(0, 4),
+          genre: GENRES[(m.genre_ids || [])[0]] || "",
+          overview: m.overview,
+          imdb: m.imdb_id || "",
+          backdrop: "https://image.tmdb.org/t/p/w1280" + m.backdrop_path
+        }));
+      renderFeatured(0);
+      buildDots();
+      startHeroRotation();
+    } catch (e) { /* hero stays hidden gracefully */ }
+  }
+
+  function renderFeatured(idx) {
+    const m = featured[idx];
+    if (!m) return;
+    featuredIdx = idx;
+    heroBg.classList.remove("on");
+    setTimeout(() => {
+      heroBg.style.backgroundImage = 'url("' + m.backdrop + '")';
+      heroBg.classList.add("on");
+      heroTitle.textContent = m.title;
+      heroYear.textContent = m.year;
+      heroGenre.textContent = m.genre;
+      heroDesc.textContent = m.overview;
+      const qs = "watch.html?id=" + m.id + (m.imdb ? "&imdb=" + m.imdb : "");
+      heroWatch.href = qs;
+      heroInfo.href = qs;
+    }, 250);
+    heroDots.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === idx));
+  }
+
+  function buildDots() {
+    heroDots.innerHTML = "";
+    featured.forEach((m, i) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Show " + m.title);
+      if (i === 0) b.classList.add("active");
+      b.addEventListener("click", () => { renderFeatured(i); restartHeroRotation(); });
+      heroDots.appendChild(b);
+    });
+  }
+
+  function startHeroRotation() {
+    heroTimer = setInterval(() => {
+      renderFeatured((featuredIdx + 1) % featured.length);
+    }, 7000);
+  }
+  function restartHeroRotation() {
+    clearInterval(heroTimer);
+    startHeroRotation();
+  }
+
+  loadFeatured();
   load(true);
 })();

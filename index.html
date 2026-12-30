@@ -25,9 +25,29 @@
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Unlimited movies, shows<br><span class="grad">&amp; endless waves of entertainment</span></h1>
-    <p>Free. HD. No signup. New 2026 releases added daily.</p>
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">FEATURED</span>
+      <h1 id="heroTitle" class="hero-title">Loading...</h1>
+      <div class="hero-meta">
+        <span id="heroYear"></span>
+        <span class="hero-dot">•</span>
+        <span id="heroGenre"></span>
+      </div>
+      <p id="heroDesc" class="hero-desc"></p>
+      <div class="hero-actions">
+        <a href="#" id="heroWatch" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch Now
+        </a>
+        <a href="#" id="heroInfo" class="btn-secondary">
+          More Info
+        </a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
   </section>
 
   <div class="ad-slot small">Advertisement</div>
