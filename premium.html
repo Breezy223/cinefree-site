@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support CineFree Premium — Remove Ads, 4K, Downloads</title>
+<link rel="stylesheet" href="css/style.css">
+<!-- Google AdSense script goes here (also on index.html) -->
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">Cine<span>Free</span></a>
+  <a class="back" href="index.html">← Back</a>
+</header>
+
+<main class="player-page">
+  <h1>Go Premium ⭐</h1>
+  <p class="muted">Love CineFree? Support us — or skip the ads entirely.</p>
+
+  <div class="plans">
+    <div class="plan">
+      <h3>Free forever</h3>
+      <p class="price">$0</p>
+      <ul><li>All movies & TV</li><li>HD streaming</li><li>Ads supported</li></ul>
+    </div>
+    <div class="plan featured">
+      <h3>Premium</h3>
+      <p class="price">$5<span>/mo</span></p>
+      <ul><li>Zero ads</li><li>4K when available</li><li>Priority servers</li><li>Dedicated support</li></ul>
+      <button id="buyPremium">Pay with PayPal</button>
+    </div>
+    <div class="plan">
+      <h3>Crypto one-time</h3>
+      <p class="price">$3</p>
+      <ul><li>One-time "tip jar"</li><li>Completely anonymous</li><li>BTC / ETH / USDC</li></ul>
+      <button id="showCrypto">Show wallet address</button>
+    </div>
+  </div>
+
+  <div id="cryptoBox" class="crypto-box hidden">
+    <h3>Send BTC / ETH / USDC (any chain) to:</h3>
+    <!-- Replace with YOUR wallet address -->
+    <p class="addr"><code id="walletAddr">bc1qYOURWALLETADDRESSHERE</code></p>
+    <button id="copyAddr">Copy address</button>
+    <p class="muted">No name, no email, no bank — just the address. Tip us and enjoy ad-free browsing via the bookmark below.</p>
+  </div>
+
+  <section class="ad-banner">
+    <div class="ad-placeholder">Advertisement</div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 CineFree</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script>
+(function () {
+  // PayPal: create a "Buy me a coffee"-style hosted button.
+  // 1. Go to paypal.com -> Tools -> Button Generator (or PayPal.me link)
+  // 2. Replace the href in the buy button handler with your link, e.g. https://www.paypal.com/paypalme/cinefree/5USD
+  document.getElementById("buyPremium").onclick = function () {
+    var link = window.CINEFREE.paypalLink || "https://www.paypal.com/paypalme/cinefree/5USD";
+    window.open(link, "_blank");
+  };
+  var box = document.getElementById("cryptoBox");
+  document.getElementById("showCrypto").onclick = function () {
+    box.classList.toggle("hidden");
+  };
+  document.getElementById("copyAddr").onclick = function () {
+    var addr = document.getElementById("walletAddr").textContent;
+    navigator.clipboard && navigator.clipboard.writeText(addr);
+    this.textContent = "Copied!";
+  };
+})();
+</script>
+</body>
+</html>

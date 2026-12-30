@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineFree — Watch Movies & TV Shows Free</title>
+<meta name="description" content="Watch movies and TV shows in HD, free. No signup, no limits.">
+<link rel="stylesheet" href="css/style.css">
+<!-- Google AdSense: replace ca-pub-XXXX with your publisher ID -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script> -->
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">Cine<span>Free</span></a>
+  <form class="search" action="index.html" method="get" onsubmit="return doSearch(event)">
+    <input id="q" type="search" placeholder="Search movies & shows..." autocomplete="off">
+    <button type="submit">🔍</button>
+  </form>
+  <a class="back" href="premium.html">⭐ Premium</a>
+</header>
+
+<div class="ad-banner">
+  <!-- Ad slot: header banner (728x90). Put your AdSense unit code here -->
+  <div class="ad-placeholder">Advertisement</div>
+</div>
+
+<main>
+  <section class="hero">
+    <h1>Movies & TV. Free. Forever.</h1>
+    <p>Stream thousands of titles in HD — no signup, no credit card.</p>
+  </section>
+
+  <nav class="chips" id="chips">
+    <button class="chip active" data-genre="">Trending</button>
+    <button class="chip" data-genre="28">Action</button>
+    <button class="chip" data-genre="35">Comedy</button>
+    <button class="chip" data-genre="27">Horror</button>
+    <button class="chip" data-genre="53">Thriller</button>
+    <button class="chip" data-genre="10749">Romance</button>
+    <button class="chip" data-genre="878">Sci-Fi</button>
+    <button class="chip" data-genre="16">Animation</button>
+    <button class="chip" data-genre="99">Documentary</button>
+    <button class="chip" data-genre="10752">War</button>
+  </nav>
+
+  <nav class="chips" id="typeChips">
+    <button class="chip type active" data-type="movie">Movies</button>
+    <button class="chip type" data-type="tv">TV Shows</button>
+    <button class="chip type" data-type="latest">🔥 Latest</button>
+  </nav>
+
+  <section id="grid" class="grid"></section>
+
+  <div class="ad-banner">
+    <!-- Ad slot: footer banner -->
+    <div class="ad-placeholder">Advertisement</div>
+  </div>
+
+  <div id="pager" class="pager hidden">
+    <button id="more">Load more</button>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 CineFree — For personal viewing. Not affiliated with any studio.</p>
+  <p><a href="dmca.html">DMCA</a> · <a href="privacy.html">Privacy</a></p>
+  <p class="disclaimer">All content is provided by third-party servers. CineFree does not store any files.</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
