@@ -60,11 +60,10 @@
     const genreName = GENRES[m.genre] || "";
     el.innerHTML =
       '<div class="poster">' + img +
-        '<div class="overlay"><span class="play">▶</span></div>' +
         (m.year ? '<span class="badge">' + esc(m.year) + '</span>' : '') +
       '</div>' +
-      '<div class="card-info"><h3>' + esc(m.title) + '</h3>' +
-      '<p>' + esc(genreName) + (m.type === "tv" ? " · Series" : "") + '</p></div>';
+      '<div class="meta"><h3 class="title">' + esc(m.title) + '</h3>' +
+      '<p class="sub">' + esc(genreName) + (m.type === "tv" ? " · Series" : "") + '</p></div>';
     return el;
   }
 

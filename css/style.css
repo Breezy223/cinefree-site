@@ -12,6 +12,11 @@
   --muted: #98a0b3;
   --radius: 16px;
 }
+
+/* Global link reset — no default blue links or underlines anywhere */
+a { color: inherit; text-decoration: none; }
+a:visited { color: inherit; }
+a:hover, a:active { text-decoration: none; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -161,25 +166,35 @@ body {
   background: linear-gradient(160deg, #1a1d2e, #0e1018);
   font-size: 2.6rem; color: var(--muted);
 }
-.card .play-overlay {
-  position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%) scale(0.6);
-  width: 58px; height: 58px; border-radius: 50%;
-  background: rgba(255,255,255,0.95);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; transition: all 0.3s ease; pointer-events: none;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-}
-.card .play-overlay::after {
-  content: ""; margin-left: 4px;
-  border-left: 16px solid #0d0f18; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
-}
-.card:hover .play-overlay { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+/* Poster container — keeps badge positioned */
+.card .poster { position: relative; }
+
+/* Movie card text — premium streaming style (Netflix / Disney+ inspired) */
 .card .meta { padding: 12px 14px 14px; }
-.card .meta h3 {
+.card .meta .title {
+  color: #f3f4f8;              /* soft off-white */
   font-size: 0.95rem; font-weight: 600; line-height: 1.3;
+  margin: 0;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  transition: color 0.25s ease;
 }
-.card .meta .sub { color: var(--muted); font-size: 0.8rem; margin-top: 5px; display: flex; justify-content: space-between; }
+.card:hover .meta .title { color: #ffffff; }
+.card .meta .sub {
+  color: #8b93a7;              /* subtle grey */
+  font-size: 0.78rem; margin-top: 5px;
+  display: flex; justify-content: space-between;
+}
+
+/* Kill default browser link decorations inside cards */
+.card, .card:visited, .card:hover, .card:active {
+  text-decoration: none;
+  color: inherit;
+}
+.card .meta .title, .card .meta .title:visited,
+.card .meta .sub, .card .meta .sub:visited {
+  text-decoration: none;
+}
+.card .meta .title:hover { text-decoration: none; }
 .card .badge {
   position: absolute; top: 10px; left: 10px;
   background: rgba(7, 8, 13, 0.8); backdrop-filter: blur(6px);
