@@ -1,4 +1,4 @@
-/* CineFree watch page */
+/* FlixWave watch page */
 (function () {
   const params = new URLSearchParams(location.search);
   const id = params.get("id");
@@ -6,42 +6,41 @@
   const isTV = params.get("type") === "tv";
   const cfg = window.CINEFREE;
 
-  const titleEl = document.getElementById("title");
+  const titleEl = document.getElementById("wtitle");
+  const subEl = document.getElementById("wsub");
   const player = document.getElementById("player");
-  const serverBar = document.getElementById("serverBar");
-  const meta = document.getElementById("meta");
+  const serverBar = document.getElementById("servers");
+  const relatedEl = document.getElementById("related");
 
   if (!id) { location.href = "index.html"; return; }
 
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
   async function load() {
     let movie = null;
-    if (cfg.tmdbApiKey) {
+    if (cfg && cfg.tmdbApiKey) {
       try {
-        const r = await fetch("https://api.themoviedb.org/3/movie/" + id + "?api_key=" + cfg.tmdbApiKey);
+        const ep = isTV ? "tv" : "movie";
+        const r = await fetch("https://api.themoviedb.org/3/" + ep + "/" + id + "?api_key=" + cfg.tmdbApiKey);
         const j = await r.json();
-        movie = { title: j.title, year: (j.release_date || "").slice(0, 4), overview: j.overview,
-          poster: j.poster_path ? "https://image.tmdb.org/t/p/w342" + j.poster_path : "",
-          rating: j.vote_average ? j.vote_average.toFixed(1) : "" };
-      } catch (e) { /* fall through to demo */ }
+        movie = { title: j.title || j.name, year: (j.release_date || j.first_air_date || "").slice(0, 4),
+          overview: j.overview, rating: j.vote_average ? j.vote_average.toFixed(1) : "" };
+      } catch (e) { /* fall through */ }
     }
     if (!movie) {
       const demo = (window.DEMO_CATALOG || []).find(m => String(m.id) === String(id));
-      if (demo) movie = { title: demo.title, year: demo.year, overview: "", poster: demo.poster, rating: "" };
+      if (demo) movie = { title: demo.title, year: demo.year, overview: "", rating: "" };
     }
-    movie = movie || { title: "Movie #" + id, year: "", overview: "", poster: "", rating: "" };
+    movie = movie || { title: "Title #" + id, year: "", overview: "", rating: "" };
 
-    document.title = movie.title + " — " + cfg.siteName;
+    document.title = movie.title + " — FlixWave";
     titleEl.textContent = movie.title + (movie.year ? " (" + movie.year + ")" : "");
-
-    if (movie.poster) {
-      meta.innerHTML = '<div class="meta-row"><img class="poster" src="' + movie.poster + '" alt="">' +
-        "<div><p>" + esc(movie.overview || "No description available.") + "</p>" +
-        (movie.rating ? '<p class="rating">★ ' + movie.rating + " / 10</p>" : "") + "</div></div>";
-    }
+    subEl.textContent = movie.overview
+      ? movie.overview.slice(0, 220) + (movie.overview.length > 220 ? "…" : "")
+      : "Streaming free in HD on FlixWave.";
 
     // Build server list; use imdb id when available (most embeds want imdb)
     const playId = imdb || id;
-    // Prefer a TV player for TV shows
     const ordered = isTV
       ? cfg.players.slice().sort((a, b) => /tv/i.test(b.url) - /tv/i.test(a.url))
       : cfg.players;
@@ -58,9 +57,41 @@
       serverBar.appendChild(b);
     });
     player.src = ordered[0].url.replace("%s", playId);
+
+    loadRelated(movie);
   }
 
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  async function loadRelated(movie) {
+    try {
+      let items = [];
+      if (cfg && cfg.tmdbApiKey) {
+        const r = await fetch("https://api.themoviedb.org/3/search/" + (isTV ? "tv" : "movie") +
+          "?api_key=" + cfg.tmdbApiKey + "&query=" + encodeURIComponent(movie.title));
+        const j = await r.json();
+        items = (j.results || []).slice(0, 6).map(m => ({
+          id: m.id, title: m.title || m.name,
+          year: (m.release_date || m.first_air_date || "").slice(0, 4),
+          poster: m.poster_path ? "https://image.tmdb.org/t/p/w342" + m.poster_path : "",
+          type: isTV ? "tv" : "movie"
+        }));
+      }
+      if (!items.length) items = (window.DEMO_CATALOG || []).slice(0, 6);
+      items.forEach((m, i) => {
+        const el = document.createElement("a");
+        el.className = "card";
+        el.style.animationDelay = (i * 0.06) + "s";
+        el.href = "watch.html?id=" + m.id + (m.type === "tv" ? "&type=tv" : "");
+        const img = m.poster
+          ? '<img loading="lazy" src="' + m.poster + '" alt="' + esc(m.title) + '">'
+          : '<div class="poster-fallback">🎬</div>';
+        el.innerHTML = '<div class="poster">' + img +
+          '<div class="overlay"><span class="play">▶</span></div>' +
+          (m.year ? '<span class="badge">' + esc(m.year) + '</span>' : '') + '</div>' +
+          '<div class="card-info"><h3>' + esc(m.title) + '</h3></div>';
+        relatedEl.appendChild(el);
+      });
+    } catch (e) { /* ignore */ }
+  }
 
   load();
 })();

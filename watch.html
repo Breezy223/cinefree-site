@@ -3,38 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Watch — CineFree</title>
+<title>Watch — FlixWave</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
 <header class="topbar">
-  <a class="logo" href="index.html">Cine<span>Free</span></a>
-  <a class="back" href="index.html">← Back</a>
-  <a class="back" href="premium.html" style="margin-left:auto">⭐ Premium</a>
+  <a class="logo" href="index.html">Flix<span>Wave</span></a>
+  <nav class="nav-links">
+    <a href="index.html">← Back to browse</a>
+    <a class="premium-link" href="premium.html">⭐ Premium</a>
+  </nav>
 </header>
 
-<div class="ad-banner">
-  <div class="ad-placeholder">Advertisement</div>
-</div>
+<main>
+  <div class="watch-wrap">
+    <a class="back-link" href="index.html">← Back to catalog</a>
+    <h1 class="watch-title" id="wtitle">Loading…</h1>
+    <p class="watch-sub" id="wsub"></p>
 
-<main class="player-page">
-  <h1 id="title">Loading...</h1>
-  <div class="player-wrap">
-    <iframe id="player" src="about:blank" allowfullscreen allow="autoplay; fullscreen"></iframe>
+    <div class="player-frame">
+      <iframe id="player" allowfullscreen allow="autoplay; fullscreen" scrolling="no"></iframe>
+    </div>
+
+    <div class="server-bar" id="servers"></div>
+
+    <div class="ad-slot">Advertisement — below player (highest CPM)</div>
+
+    <h2 style="margin:26px 0 4px; font-size:1.15rem;">More like this</h2>
+    <section id="related" class="grid" style="padding: 10px 0 30px;"></section>
   </div>
-
-  <!-- Ad slot: below player (high CPM placement) -->
-  <div class="ad-banner">
-    <div class="ad-placeholder">Advertisement</div>
-  </div>
-
-  <div class="server-bar" id="serverBar"></div>
-
-  <section id="meta"></section>
 </main>
 
 <footer>
-  <p>© 2026 CineFree — For personal viewing. Not affiliated with any studio.</p>
+  <p>© 2026 FlixWave · Free streaming, no signup required.</p>
   <p><a href="dmca.html">DMCA</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
