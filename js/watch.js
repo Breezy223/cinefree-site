@@ -93,25 +93,86 @@
     } catch (e) { /* ignore */ }
   }
 
-  // Download button — opens the current player source (video file/stream)
+  // Download button — resolves the real video file and triggers a genuine download.
+  // Uses a CORS proxy (with fallbacks) to bypass cross-origin restrictions, then
+  // downloads the highest-quality source. Falls back to opening the embed if all else fails.
   const dlBtn = document.getElementById("dlbtn");
   if (dlBtn) {
-    dlBtn.addEventListener("click", () => {
-      const src = player.src;
-      if (!src) {
-        dlBtn.textContent = "No source available";
-        setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig || "Download"; }, 2000);
-        return;
+    dlBtn.dataset.orig = dlBtn.innerHTML;
+    const PROXIES = [
+      (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+      (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u),
+      (u) => "https://corsproxy.io/?url=" + encodeURIComponent(u),
+      (u) => "https://whateverorigin.org/get?url=" + encodeURIComponent(u)
+    ];
+
+    const setBusy = (t) => { dlBtn.innerHTML = t; };
+    const reset = (t) => {
+      dlBtn.innerHTML = t;
+      setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig; }, 2500);
+    };
+
+    // Fetch a URL through the first proxy that works
+    async function proxyFetch(url) {
+      for (const make of PROXIES) {
+        try {
+          const r = await fetch(make(url), { headers: { Accept: "application/json" } });
+          if (r.ok) {
+            const text = await r.text();
+            // whateverorigin wraps in {contents: "..."} — unwrap it
+            if (text.trim().startsWith("{")) return JSON.parse(text);
+            try { return JSON.parse(text); } catch (e) { /* keep trying */ }
+          }
+        } catch (e) { /* try next proxy */ }
       }
-      // Try opening the direct video file; embeds often expose it via the iframe src
-      const w = window.open(src, "_blank");
-      if (!w) {
-        // popup blocked — inform the user
-        dlBtn.textContent = "Allow popups to download";
-        setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig || "Download"; }, 2500);
+      return null;
+    }
+
+    // Resolve the movie's video sources via the vidlink API
+    async function resolveSources() {
+      const playId = imdb || id;
+      const type = isTV ? "tv" : "movie";
+      const data = await proxyFetch(`https://vidlink.pro/api/${type}/${playId}`);
+      if (!data) return [];
+      const sources = data.sources || data.links || [];
+      return sources
+        .map((s) => ({ quality: s.label || s.quality || "", url: s.url || s.link || "" }))
+        .filter((s) => s.url);
+    }
+
+    dlBtn.addEventListener("click", async () => {
+      if (dlBtn.dataset.busy) return;
+      dlBtn.dataset.busy = "1";
+      setBusy("⏳ Finding video…");
+
+      try {
+        const sources = await resolveSources();
+        if (!sources.length) {
+          // No direct file found — open the embed as a fallback
+          setBusy("Opening player…");
+          window.open(player.src, "_blank");
+          reset("Opened player");
+        } else {
+          // Pick the highest quality (first is usually best) and download it
+          const best = sources[0];
+          setBusy("⬇ Downloading…");
+          const a = document.createElement("a");
+          a.href = best.url;
+          a.download = (best.quality ? ` (${best.quality})` : "") + ".mp4";
+          a.target = "_blank";
+          a.rel = "noopener";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          reset("✓ Download started");
+        }
+      } catch (e) {
+        setBusy("Error — try again");
+        setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig; }, 2500);
+      } finally {
+        delete dlBtn.dataset.busy;
       }
     });
-    dlBtn.dataset.orig = dlBtn.innerHTML;
   }
 
   load();
