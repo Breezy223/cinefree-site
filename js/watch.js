@@ -93,5 +93,26 @@
     } catch (e) { /* ignore */ }
   }
 
+  // Download button — opens the current player source (video file/stream)
+  const dlBtn = document.getElementById("dlbtn");
+  if (dlBtn) {
+    dlBtn.addEventListener("click", () => {
+      const src = player.src;
+      if (!src) {
+        dlBtn.textContent = "No source available";
+        setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig || "Download"; }, 2000);
+        return;
+      }
+      // Try opening the direct video file; embeds often expose it via the iframe src
+      const w = window.open(src, "_blank");
+      if (!w) {
+        // popup blocked — inform the user
+        dlBtn.textContent = "Allow popups to download";
+        setTimeout(() => { dlBtn.innerHTML = dlBtn.dataset.orig || "Download"; }, 2500);
+      }
+    });
+    dlBtn.dataset.orig = dlBtn.innerHTML;
+  }
+
   load();
 })();
